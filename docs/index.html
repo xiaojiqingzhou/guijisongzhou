@@ -1,4 +1,5 @@
- <html lang="zh-CN">
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -7,750 +8,1143 @@
 <title>记艺拾光计划</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
-<!-- 直接替换下方整段 <style> -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+
 <style>
-/* ========= 温情陪伴·非遗口述史 — 一镜到底修复版 ========= */
-
-/* 1. 全局变量：软木暖金配色 */
 :root{
-    --warm-cotton:#F7F3EE;   /* 大面积背景 */
-    --wood-brown:#4E413A;    /* 文字主色 */
-    --candle-gold:#C8955F;   /* 按钮、强调 */
-    --old-paper:#E7DCC3;     /* 卡片、分隔 */
-    --radius:12px;
-    --shadow:0 4px 12px rgba(78,65,58,.08);
-    --font-title:'Noto Serif SC',serif;
-    --font-body:'Noto Sans SC',sans-serif;
+  --warm-cotton:#F7F3EE;
+  --wood-brown:#4E413A;
+  --candle-gold:#C8955F;
+  --old-paper:#E7DCC3;
+  --radius:12px;
+  --shadow:0 4px 12px rgba(78,65,58,.08);
+  --font-title:'Noto Serif SC',serif;
+  --font-body:'Noto Sans SC',sans-serif;
 }
 
-/* 2. 基础 & 滚动 */
 *{margin:0;padding:0;box-sizing:border-box}
+
 html{
-    scroll-behavior:smooth;
-    font-size:16px;
-    font-family:var(--font-body);
-    background:linear-gradient(135deg,var(--warm-cotton) 0%,var(--old-paper) 100%);
-    color:var(--wood-brown);
-    scroll-padding-top:100px;
+  scroll-behavior:smooth;
+  font-size:16px;
+  font-family:var(--font-body);
+  background:linear-gradient(135deg,var(--warm-cotton) 0%,var(--old-paper) 100%);
+  color:var(--wood-brown);
+  scroll-padding-top:100px;
 }
+
 body{
-    line-height:1.75;
-    letter-spacing:.03em;
-    -webkit-font-smoothing:antialiased;
-    -moz-osx-font-smoothing:grayscale;
+  line-height:1.75;
+  letter-spacing:.03em;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
 }
 
-/* 3. 页头：磨砂玻璃 */
 .page-header{
-    position:fixed;top:0;left:0;width:100%;
-    background:rgba(255,255,255,.45);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid rgba(255,255,255,.4);
-    box-shadow:var(--shadow);
-    z-index:9999;
-    padding:.8rem 1.5rem;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    transition:background .3s,box-shadow .3s;
-}
-.page-header.scrolled{background:rgba(255,255,255,.55);box-shadow:0 4px 12px rgba(78,65,58,.12)}
-.page-title{font-size:2rem;font-family:var(--font-title);font-weight:700;color:var(--candle-gold);letter-spacing:.05rem}
-
-/* 4. 导航 */
-.page-nav a.active{background-color:var(--candle-gold);color:var(--warm-cotton)}
-.page-nav ul{transform-origin:top center;transition:transform .4s ease,opacity .4s ease;list-style:none;display:flex;gap:1.3rem}
-.page-nav a{color:var(--wood-brown);text-decoration:none;font-weight:600;padding:.4rem .8rem;border-radius:var(--radius);position:relative;transition:all .3s}
-.page-nav a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--candle-gold);transition:width .3s}
-.page-nav a:hover::after,.page-nav a:focus::after{width:100%}
-.page-nav a:hover{background:var(--candle-gold);color:var(--warm-cotton);outline:none}
-
-/* 5. 汉堡菜单 */
-.nav-toggle{display:none;flex-direction:column;justify-content:space-around;width:28px;height:24px;cursor:pointer;background:transparent;border:none;position:relative;z-index:10001}
-.nav-toggle .hamburger,.nav-toggle .hamburger::before,.nav-toggle .hamburger::after{content:'';display:block;width:28px;height:3px;background-color:var(--candle-gold);border-radius:2px;transition:all .3s}
-.nav-toggle .hamburger::before{position:absolute;top:-8px}.nav-toggle .hamburger::after{position:absolute;top:8px}
-.nav-toggle.active .hamburger{background:transparent}.nav-toggle.active .hamburger::before{transform:rotate(45deg);top:0}.nav-toggle.active .hamburger::after{transform:rotate(-45deg);top:0}
-@media(max-width:768px){
-    .nav-toggle{display:flex}
-    .page-nav ul{max-height:0;opacity:0;overflow:hidden;flex-direction:column;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);padding:0 1.5rem;position:absolute;left:0;top:60px;width:240px;border-radius:0 8px 8px 0;box-shadow:2px 0 10px rgba(0,0,0,.1);transform:translateX(-10px);transition:all .4s}
-    .page-nav ul.open{max-height:100vh;opacity:1;transform:translateX(0);padding:1.5rem}
-    .page-nav ul li{opacity:0;transform:translateX(-15px);transition:all .3s;transition-delay:calc(.05s*var(--i))}
-    .page-nav ul.open li{opacity:1;transform:translateX(0)}
-    .page-nav ul a{color:var(--wood-brown);font-size:1.1rem;padding:.5rem 1rem;display:block;border-radius:8px;transition:all .3s}
-    .page-nav ul a:hover{background:var(--candle-gold);color:var(--warm-cotton);transform:translateX(5px)}
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  background:rgba(255,255,255,.45);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.4);
+  box-shadow:var(--shadow);
+  z-index:9999;
+  padding:.8rem 1.5rem;
+  transition:background .3s,box-shadow .3s;
 }
 
-/* 6. Hero 首屏（保留视差 & 交互） */
+.page-header.scrolled{
+  background:rgba(255,255,255,.55);
+  box-shadow:0 4px 12px rgba(78,65,58,.12);
+}
+
+.header-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.page-title{
+  font-size:2rem;
+  font-family:var(--font-title);
+  font-weight:700;
+  color:var(--candle-gold);
+  letter-spacing:.05rem;
+}
+
+.page-nav a.active{
+  background-color:var(--candle-gold);
+  color:var(--warm-cotton);
+}
+
+.page-nav ul{
+  transform-origin:top center;
+  transition:transform .4s ease,opacity .4s ease;
+  list-style:none;
+  display:flex;
+  gap:1.3rem;
+}
+
+.page-nav a{
+  color:var(--wood-brown);
+  text-decoration:none;
+  font-weight:600;
+  padding:.4rem .8rem;
+  border-radius:var(--radius);
+  position:relative;
+  transition:all .3s;
+}
+
+.page-nav a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:0;
+  height:2px;
+  background:var(--candle-gold);
+  transition:width .3s;
+}
+
+.page-nav a:hover::after,
+.page-nav a:focus::after{
+  width:100%;
+}
+
+.page-nav a:hover{
+  background:var(--candle-gold);
+  color:var(--warm-cotton);
+  outline:none;
+}
+
+.nav-toggle{
+  display:none;
+  flex-direction:column;
+  justify-content:space-around;
+  width:28px;
+  height:24px;
+  cursor:pointer;
+  background:transparent;
+  border:none;
+  position:relative;
+  z-index:10001;
+}
+
+.nav-toggle .hamburger,
+.nav-toggle .hamburger::before,
+.nav-toggle .hamburger::after{
+  content:'';
+  display:block;
+  width:28px;
+  height:3px;
+  background-color:var(--candle-gold);
+  border-radius:2px;
+  transition:all .3s;
+}
+
+.nav-toggle .hamburger::before{
+  position:absolute;
+  top:-8px;
+}
+
+.nav-toggle .hamburger::after{
+  position:absolute;
+  top:8px;
+}
+
+.nav-toggle.active .hamburger{
+  background:transparent;
+}
+
+.nav-toggle.active .hamburger::before{
+  transform:rotate(45deg);
+  top:0;
+}
+
+.nav-toggle.active .hamburger::after{
+  transform:rotate(-45deg);
+  top:0;
+}
+
 .hero-trail{
-    height:100vh;
-    background:linear-gradient(135deg,var(--old-paper) 0%,var(--candle-gold) 100%);
-    display:flex;align-items:center;justify-content:center;text-align:center;position:relative;padding:2rem
+  height:100vh;
+  background:linear-gradient(135deg,var(--old-paper) 0%,var(--candle-gold) 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  padding:2rem;
 }
+
 .hero-trail::after{
-    content:"";position:absolute;top:0;left:0;width:100%;height:100%;
-    background:linear-gradient(to bottom right,rgba(255,255,255,.4),rgba(255,255,255,0));z-index:1
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(to bottom right,rgba(255,255,255,.4),rgba(255,255,255,0));
+  z-index:1;
 }
+
 .hero-trail-content{
-    position:relative;z-index:2;
-    background:rgba(255,255,255,.88);backdrop-filter:blur(8px);
-    color:var(--candle-gold);padding:2.5rem 3rem;border-radius:24px;
-    box-shadow:0 10px 30px rgba(78,65,58,.25);max-width:900px;width:calc(100% - 4rem);animation:fadeInUp 1s ease
+  position:relative;
+  z-index:2;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(8px);
+  color:var(--candle-gold);
+  padding:2.5rem 3rem;
+  border-radius:24px;
+  box-shadow:0 10px 30px rgba(78,65,58,.25);
+  max-width:900px;
+  width:calc(100% - 4rem);
+  animation:fadeInUp 1s ease;
 }
-.hero-trail-content h1{font-size:clamp(2.4rem,5vw,3rem);overflow-wrap:break-word;word-break:break-word}
-.hero-trail-content p{font-size:1.3rem;line-height:1.8;margin-bottom:1.5rem}
-.hero-trail-content .hero-subtext{font-size:1rem;margin-bottom:2rem;color:var(--wood-brown)}
-.hero-trail-content a{
-    display:inline-block;background:var(--candle-gold);color:var(--warm-cotton);
-    padding:.8rem 2rem;font-weight:600;font-size:1.1rem;border-radius:30px;
-    text-decoration:none;transition:all .3s;box-shadow:0 6px 18px rgba(200,149,95,.4)
+
+.hero-trail-content h1{
+  font-size:clamp(2.4rem,5vw,3rem);
+  overflow-wrap:break-word;
+  word-break:break-word;
 }
-.hero-trail-content a:hover{background:var(--warm-cotton);color:var(--candle-gold);transform:translateY(-3px)}
-@keyframes fadeInUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
 
-/* 7. 波浪分割线 */
-.hero-wave-divider{position:relative;margin-top:-8px;z-index:1}
-.hero-wave-divider svg{display:block;width:100%;height:auto;fill:var(--old-paper)}
+.hero-trail-content p{
+  font-size:1.3rem;
+  line-height:1.8;
+  margin-bottom:1.5rem;
+}
 
-/* 8. 折叠内容 */
-.more-content{overflow:hidden;max-height:0;opacity:0;transition:max-height .5s ease,opacity .5s ease}
-.more-content.expanded{max-height:1000px;opacity:1}
+.hero-trail-content .hero-subtext{
+  font-size:1rem;
+  margin-bottom:2rem;
+  color:var(--wood-brown);
+}
+
+.hero-trail-content a,
+.button-link,
 .btn-toggle-more{
-    display:inline-block;background:var(--candle-gold);color:var(--warm-cotton);
-    padding:.8rem 2rem;font-weight:600;font-size:1.1rem;border-radius:30px;border:none;
-    cursor:pointer;transition:all .3s;box-shadow:0 6px 15px rgba(200,149,95,.25);
-    margin-bottom:1.2rem
-}
-.btn-toggle-more:hover{background:var(--warm-cotton);color:var(--candle-gold);transform:translateY(-3px)}
-.more-content p:first-child{margin-top:.5rem}
-
-/* 9. 主体容器 */
-.page-main{padding:100px 1.5rem 3rem;max-width:960px;margin:0 auto}
-
-/* 10. 通用卡片 */
-.section-wrapper,.team-group,.team-member,.split-section{
-    background:var(--old-paper);padding:2rem;border-radius:var(--radius);box-shadow:var(--shadow);
-    margin-bottom:2rem;transition:transform .3s,box-shadow .3s
-}
-.section-wrapper:hover,.team-group:hover,.team-member:hover,.split-section:hover{
-    transform:translateY(-4px);box-shadow:0 8px 20px rgba(78,65,58,.12)
+  display:inline-block;
+  background:var(--candle-gold);
+  color:var(--warm-cotton);
+  padding:.8rem 2rem;
+  font-weight:600;
+  font-size:1.1rem;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  text-decoration:none;
+  transition:all .3s;
+  box-shadow:0 6px 15px rgba(200,149,95,.25);
 }
 
-/* 11. 标题 */
-h1,h2,h3{font-family:var(--font-title);color:var(--candle-gold)}
-h1{font-size:2.2rem;text-align:center;margin-bottom:1rem;position:relative}
+.hero-trail-content a:hover,
+.button-link:hover,
+.btn-toggle-more:hover{
+  background:var(--warm-cotton);
+  color:var(--candle-gold);
+  transform:translateY(-3px);
+}
+
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero-wave-divider{
+  position:relative;
+  margin-top:-8px;
+  z-index:1;
+}
+
+.hero-wave-divider svg{
+  display:block;
+  width:100%;
+  height:auto;
+  fill:var(--old-paper);
+}
+
+.more-content{
+  overflow:hidden;
+  max-height:0;
+  opacity:0;
+  transition:max-height .5s ease,opacity .5s ease;
+}
+
+.more-content.expanded{
+  max-height:1600px;
+  opacity:1;
+}
+
+.more-content p:first-child{
+  margin-top:.5rem;
+}
+
+.btn-toggle-more{
+  margin-bottom:1.2rem;
+}
+
+.page-main{
+  padding:100px 1.5rem 3rem;
+  max-width:960px;
+  margin:0 auto;
+}
+
+.section-wrapper,
+.team-member,
+.split-section{
+  background:var(--old-paper);
+  padding:2rem;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin-bottom:2rem;
+  transition:transform .3s,box-shadow .3s;
+}
+
+.section-wrapper:hover,
+.team-member:hover,
+.split-section:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px rgba(78,65,58,.12);
+}
+
+h1,h2,h3{
+  font-family:var(--font-title);
+  color:var(--candle-gold);
+}
+
+h1{
+  font-size:2.2rem;
+  text-align:center;
+  margin-bottom:1rem;
+  position:relative;
+}
+
 h1::after{
-    content:'';position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);
-    width:80px;height:3px;background:var(--candle-gold);border-radius:3px
+  content:'';
+  position:absolute;
+  left:50%;
+  bottom:-8px;
+  transform:translateX(-50%);
+  width:80px;
+  height:3px;
+  background:var(--candle-gold);
+  border-radius:3px;
 }
-h2{font-size:1.8rem;margin-bottom:1rem;position:relative}
+
+h2{
+  font-size:1.8rem;
+  margin-bottom:1rem;
+  position:relative;
+}
+
 h2::after{
-    content:'';position:absolute;left:0;bottom:-4px;width:50px;height:2px;
-    background:var(--candle-gold);border-radius:2px
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-4px;
+  width:50px;
+  height:2px;
+  background:var(--candle-gold);
+  border-radius:2px;
 }
-h3{font-size:1.4rem;margin-bottom:.5rem}
-.text-content p{font-size:1rem;line-height:1.7;color:var(--wood-brown);margin-bottom:1rem}
 
-/* 12. 图片/视频/轮播 */
-.section-image,.video-container,.slider-image,.split-section img,.split-section video{
-    width:100%;border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .35s
+h3{
+  font-size:1.4rem;
+  margin-bottom:.5rem;
 }
-.section-image:hover,.video-container:hover,.slider-image:hover,.split-section img:hover,.split-section video:hover{transform:scale(1.02)}
 
-.video-container{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
-.video-container iframe,.video-container video{position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:var(--radius)}
-
-.image-slider{position:relative;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow);height:380px;margin-bottom:2rem}
-.slider-image{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
-.slider-image.active{opacity:1;position:relative}
-.slider-btn{
-    position:absolute;top:50%;transform:translateY(-50%);
-    background:rgba(255,255,255,.8);border:2px solid var(--candle-gold);
-    color:var(--candle-gold);border-radius:50%;padding:.6rem 1rem;font-size:1.5rem;
-    transition:all .3s;cursor:pointer
+.text-content p{
+  font-size:1rem;
+  line-height:1.7;
+  color:var(--wood-brown);
+  margin-bottom:1rem;
 }
-.slider-btn:hover{background:var(--candle-gold);color:var(--warm-cotton)}
-.slider-indicators button{
-    background:rgba(255,255,255,.8);border:2px solid var(--candle-gold);
-    width:14px;height:14px;border-radius:50%;margin:0 6px;cursor:pointer;transition:all .3s
+
+.section-image,
+.video-container,
+.slider-image,
+.split-section img,
+.split-section video{
+  width:100%;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  transition:transform .35s;
 }
-.slider-indicators button.active{background:var(--candle-gold);transform:scale(1.2)}
 
-/* 13. 按钮通用 & 居中 */
-.button-link{
-    display:inline-block;background:var(--candle-gold);color:var(--warm-cotton);
-    padding:.8rem 2rem;font-weight:600;font-size:1.1rem;border-radius:30px;border:none;
-    cursor:pointer;transition:all .3s;box-shadow:0 6px 15px rgba(200,149,95,.25)
+.section-image:hover,
+.video-container:hover,
+.slider-image:hover,
+.split-section img:hover,
+.split-section video:hover{
+  transform:scale(1.02);
 }
-.button-link:hover{background:var(--warm-cotton);color:var(--candle-gold);transform:translateY(-3px)}
-.experience-section{display:flex;justify-content:center;align-items:center;padding:2rem 0 3rem}
 
-/* 14. 团队成员 & 交错 */
-.team-members{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
-.team-member{text-align:center;padding:1.5rem}
-.team-member img{width:120px;height:120px;border-radius:50%;border:4px solid var(--candle-gold);transition:transform .3s}
-.team-member:hover img{transform:scale(1.05)}
-.team-member h4{color:var(--candle-gold);margin-bottom:.3rem}
-.team-member p{color:var(--wood-brown)}
-
-.team-groups{display:grid;grid-template-columns:1fr;gap:1.5rem}
-.team-group{background:var(--old-paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem;transition:transform .3s}
-.team-group:hover{transform:translateY(-5px)}
-.group-title{font-size:1.4rem;font-weight:600;color:var(--candle-gold);margin-bottom:1rem;text-align:center}
-.group-members{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-@media(max-width:768px){.group-members{grid-template-columns:1fr}}
-
-/* 15. 列表 & 弹窗 */
-.text-content ul{list-style:none;padding-left:20px}
-.text-content ul li{position:relative;padding-left:20px;margin-bottom:.5rem}
-.text-content ul li::before{content:'•';position:absolute;left:0;color:var(--candle-gold);font-size:1.2rem}
-
-.submit-modal,.share-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:10001;justify-content:center;align-items:center}
-.submit-modal.open,.share-modal.open{display:flex;animation:modalFadeIn .3s forwards}
-.modal-content,.share-content{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-radius:var(--radius);box-shadow:0 8px 30px rgba(78,65,58,.2);padding:2rem;text-align:center;max-width:400px;width:90%;animation:modalZoomIn .3s forwards}
-@keyframes modalFadeIn{from{opacity:0}to{opacity:1}}
-@keyframes modalZoomIn{from{transform:scale(0)}to{transform:scale(1)}}
-
-/* 16. 浮动按钮（右下角双按钮+呼吸+上下浮动） */
-.floating-icons{position:fixed;bottom:30px;right:30px;display:flex;flex-direction:column;gap:0;z-index:10000}
-.floating-icon{display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:all .3s;position:relative}
-.floating-icon-button{background:rgba(255,255,255,.35);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.5);border-radius:8px;display:flex;justify-content:center;align-items:center;transition:all .3s;overflow:hidden;animation:pulse 3s infinite}
-.floating-icon:first-child .floating-icon-button{width:75px;height:90px}
-.floating-icon:last-child .floating-icon-button{width:75px;height:22.5px}
-.floating-icon-button img{width:100%;height:100%;object-fit:cover}
-.floating-icon-text{font-size:.8rem;color:var(--candle-gold);background:rgba(255,255,255,.8);padding:2px 6px;border-radius:4px;font-weight:600;white-space:nowrap;transition:all .3s}
-.floating-icon:first-child .floating-icon-text{margin-bottom:8px}
-.floating-icon:last-child .floating-icon-text{margin-top:8px}
-@keyframes pulse{0%{transform:scale(.99);box-shadow:0 0 0 0 rgba(200,149,95,.2)}70%{transform:scale(1.01);box-shadow:0 0 0 10px rgba(200,149,95,0)}100%{transform:scale(.99);box-shadow:0 0 0 0 rgba(200,149,95,.2)}}
-@keyframes floatUpDown{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes floatLeftRight{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
-.floating-icon:nth-child(1):hover .floating-icon-button{animation:floatUpDown 1s ease-in-out infinite}
-.floating-icon:nth-child(2):hover .floating-icon-button{animation:floatLeftRight 1s ease-in-out infinite}
-.floating-icon:hover .floating-icon-button{box-shadow:0 8px 25px rgba(200,149,95,.4);transform:scale(1.05)}
-.floating-icon:hover .floating-icon-text{transform:translateY(-2px)}
-
-/* 17. 页脚 */
-.page-footer{background:var(--wood-brown);color:var(--warm-cotton);text-align:center;padding:1.5rem 1rem;margin-top:3rem;border-radius:var(--radius) var(--radius) 0 0}
-
-/* 下滑提示 */
-.scroll-down-indicator{
-    position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
-    cursor:pointer;animation:bounceDown 2s infinite;z-index:2;opacity:.9
+.video-container{
+  position:relative;
+  padding-bottom:56.25%;
+  height:0;
+  overflow:hidden;
 }
-@keyframes bounceDown{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
 
-/* 18. 响应式微调 */
-@media(max-width:768px){
-    html{font-size:15px}
-    .page-header{padding:.6rem 1rem}
-    .page-title{font-size:1.6rem}
-    .section-wrapper{padding:1.5rem}
-    .button-link{padding:.7rem 1.6rem;font-size:1rem}
+.video-container iframe,
+.video-container video{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  border:none;
+  border-radius:var(--radius);
 }
-/* ===== 旧布局 & 轮播完全复原补丁 ===== */
 
-/* 1. 轮播图恢复旧 380px 高度 + 圆角阴影 */
 .image-slider{
-    position:relative;
-    overflow:hidden;
-    border-radius:15px;
-    box-shadow:0 4px 12px rgba(0,0,0,.1);
-    user-select:none;
-    margin-bottom:2rem;
-    height:380px;          /* ← 旧高度 */
+  position:relative;
+  overflow:hidden;
+  border-radius:15px;
+  box-shadow:0 4px 12px rgba(0,0,0,.1);
+  user-select:none;
+  margin-bottom:2rem;
+  height:380px;
 }
 
-/* 2. 轮播按钮位置 & 样式复原 */
-.slider-btn{
-    position:absolute;
-    top:50%;
-    transform:translateY(-50%);
-    background:rgba(255,255,255,.8);
-    border:2px solid #C6653A;
-    color:#C6653A;
-    padding:.6rem 1rem;
-    border-radius:50%;
-    font-size:1.5rem;
-    cursor:pointer;
-    z-index:10;
-    opacity:.7;
-    transition:all .3s;
+.slider-images{
+  width:100%;
+  height:100%;
+  position:relative;
 }
+
+.slider-image{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity .5s;
+}
+
+.slider-image.active{
+  opacity:1;
+  position:relative;
+}
+
+.slider-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(255,255,255,.8);
+  border:2px solid #C6653A;
+  color:#C6653A;
+  padding:.6rem 1rem;
+  border-radius:50%;
+  font-size:1.5rem;
+  cursor:pointer;
+  z-index:10;
+  opacity:.7;
+  transition:all .3s;
+}
+
+.slider-btn:hover{
+  background:var(--candle-gold);
+  color:var(--warm-cotton);
+}
+
 .slider-btn.prev{left:15px}
 .slider-btn.next{right:15px}
 
-/* 3. 轮播指示器恢复 */
 .slider-indicators{
-    position:absolute;
-    bottom:20px;
-    width:100%;
-    text-align:center;
-    user-select:none;
-    z-index:10;
+  position:absolute;
+  bottom:20px;
+  width:100%;
+  text-align:center;
+  user-select:none;
+  z-index:10;
 }
-.slider-indicators button{
-    background:rgba(255,255,255,.8);
-    border:2px solid #C6653A;
-    width:14px;
-    height:14px;
-    border-radius:50%;
-    margin:0 6px;
-    cursor:pointer;
-    transition:all .3s;
-}
-.slider-indicators button.active{background:#C6653A;transform:scale(1.2)}
 
-/* 4. 图片交错布局（奇偶左右交替） */
-.split-section{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:2rem;
-    align-items:center;
+.slider-indicators button{
+  background:rgba(255,255,255,.8);
+  border:2px solid #C6653A;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  margin:0 6px;
+  cursor:pointer;
+  transition:all .3s;
 }
-@media (max-width: 768px){
-    .split-section{grid-template-columns:1fr}
+
+.slider-indicators button.active{
+  background:#C6653A;
+  transform:scale(1.2);
+}
+
+.experience-section{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:2rem 0 3rem;
+}
+
+.team-members{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.5rem;
+}
+
+.team-member{
+  text-align:center;
+  padding:1.5rem;
+}
+
+.team-member img{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  border:4px solid var(--candle-gold);
+  transition:transform .3s;
+  object-fit:cover;
+}
+
+.team-member:hover img{
+  transform:scale(1.05);
+}
+
+.team-member h4{
+  color:var(--candle-gold);
+  margin-bottom:.3rem;
+}
+
+.team-member p{
+  color:var(--wood-brown);
+}
+
+.text-content ul{
+  list-style:none;
+  padding-left:20px;
+}
+
+.text-content ul li{
+  position:relative;
+  padding-left:20px;
+  margin-bottom:.5rem;
+}
+
+.text-content ul li::before{
+  content:'•';
+  position:absolute;
+  left:0;
+  color:var(--candle-gold);
+  font-size:1.2rem;
+}
+
+.submit-modal,
+.share-modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,.5);
+  z-index:10001;
+  justify-content:center;
+  align-items:center;
+}
+
+.submit-modal.open,
+.share-modal.open{
+  display:flex;
+  animation:modalFadeIn .3s forwards;
+}
+
+.modal-content,
+.share-content{
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(10px);
+  border-radius:var(--radius);
+  box-shadow:0 8px 30px rgba(78,65,58,.2);
+  padding:2rem;
+  text-align:center;
+  max-width:400px;
+  width:90%;
+  animation:modalZoomIn .3s forwards;
+  position:relative;
+}
+
+.close-share{
+  position:absolute;
+  top:10px;
+  right:18px;
+  font-size:2rem;
+  cursor:pointer;
+  color:var(--wood-brown);
+}
+
+.share-channels{
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+  margin-top:1.5rem;
+}
+
+.share-channel{
+  display:flex;
+  align-items:center;
+  gap:.8rem;
+  color:var(--wood-brown);
+  text-decoration:none;
+  border:1px solid rgba(78,65,58,.18);
+  border-radius:10px;
+  padding:.8rem;
+}
+
+.share-icon{
+  width:28px;
+  height:28px;
+  object-fit:contain;
+}
+
+@keyframes modalFadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+@keyframes modalZoomIn{
+  from{transform:scale(0)}
+  to{transform:scale(1)}
+}
+
+.floating-icons{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  z-index:10000;
+}
+
+.floating-icon{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  cursor:pointer;
+  transition:all .3s;
+  position:relative;
+  text-decoration:none;
+}
+
+.floating-icon-button{
+  background:rgba(255,255,255,.35);
+  backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:8px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:all .3s;
+  overflow:hidden;
+  animation:pulse 3s infinite;
+}
+
+.floating-icon:first-child .floating-icon-button{
+  width:75px;
+  height:90px;
+}
+
+.floating-icon:last-child .floating-icon-button{
+  width:75px;
+  height:22.5px;
+}
+
+.floating-icon-button img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.floating-icon-text{
+  font-size:.8rem;
+  color:var(--candle-gold);
+  background:rgba(255,255,255,.8);
+  padding:2px 6px;
+  border-radius:4px;
+  font-weight:600;
+  white-space:nowrap;
+  transition:all .3s;
+}
+
+.floating-icon:first-child .floating-icon-text{
+  margin-bottom:8px;
+}
+
+.floating-icon:last-child .floating-icon-text{
+  margin-top:8px;
+}
+
+@keyframes pulse{
+  0%{transform:scale(.99);box-shadow:0 0 0 0 rgba(200,149,95,.2)}
+  70%{transform:scale(1.01);box-shadow:0 0 0 10px rgba(200,149,95,0)}
+  100%{transform:scale(.99);box-shadow:0 0 0 0 rgba(200,149,95,.2)}
+}
+
+@keyframes floatUpDown{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+@keyframes floatLeftRight{
+  0%,100%{transform:translateX(0)}
+  50%{transform:translateX(-6px)}
+}
+
+.floating-icon:nth-child(1):hover .floating-icon-button{
+  animation:floatUpDown 1s ease-in-out infinite;
+}
+
+.floating-icon:nth-child(2):hover .floating-icon-button{
+  animation:floatLeftRight 1s ease-in-out infinite;
+}
+
+.floating-icon:hover .floating-icon-button{
+  box-shadow:0 8px 25px rgba(200,149,95,.4);
+  transform:scale(1.05);
+}
+
+.floating-icon:hover .floating-icon-text{
+  transform:translateY(-2px);
+}
+
+.page-footer{
+  background:var(--wood-brown);
+  color:var(--warm-cotton);
+  text-align:center;
+  padding:1.5rem 1rem;
+  margin-top:3rem;
+  border-radius:var(--radius) var(--radius) 0 0;
+}
+
+.scroll-down-indicator{
+  position:absolute;
+  bottom:40px;
+  left:50%;
+  transform:translateX(-50%);
+  cursor:pointer;
+  animation:bounceDown 2s infinite;
+  z-index:2;
+  opacity:.9;
+}
+
+@keyframes bounceDown{
+  0%,100%{transform:translate(-50%,0)}
+  50%{transform:translate(-50%,6px)}
+}
+
+.split-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2rem;
+  align-items:center;
 }
 
 .split-section img,
 .split-section video{
-    width:100%;
-    border-radius:12px;
-    box-shadow:0 4px 12px rgba(0,0,0,.1);
-    object-fit:cover;
-    transition:transform .3s;
+  width:100%;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,.1);
+  object-fit:cover;
+  transition:transform .3s;
 }
-.split-section img:hover,
-.split-section video:hover{transform:scale(1.02)}
-</style>
- 
-</head>
-<body>
-  <!-- Hero 首屏模块（优化渐变配色） -->
-  <section class="hero-trail" id="hero">
-    <div class="hero-trail-content" data-aos="fade-up">
-      <h1>每一句讲述，都是文化血脉的流动</h1>
-      <p>数字化记录非遗传承人的人生与技艺故事</p>
-      <div class="hero-subtext">让记忆有迹 · 技艺有声 · 文化有承</div>
-      <a href="https://www.coze.cn/store/agent/7528781354797023286?bot_id=true" target="_blank" rel="noopener noreferrer">立即参与</a>
 
-    </div>
+.split-section img:hover,
+.split-section video:hover{
+  transform:scale(1.02);
+}
+
+@media(max-width:768px){
+  html{font-size:15px}
+
+  .page-header{padding:.6rem 1rem}
+
+  .page-title{font-size:1.6rem}
+
+  .nav-toggle{display:flex}
+
+  .page-nav ul{
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    flex-direction:column;
+    background:rgba(255,255,255,.9);
+    backdrop-filter:blur(10px);
+    padding:0 1.5rem;
+    position:absolute;
+    left:0;
+    top:60px;
+    width:240px;
+    border-radius:0 8px 8px 0;
+    box-shadow:2px 0 10px rgba(0,0,0,.1);
+    transform:translateX(-10px);
+    transition:all .4s;
+  }
+
+  .page-nav ul.open{
+    max-height:100vh;
+    opacity:1;
+    transform:translateX(0);
+    padding:1.5rem;
+  }
+
+  .page-nav ul li{
+    opacity:0;
+    transform:translateX(-15px);
+    transition:all .3s;
+    transition-delay:calc(.05s*var(--i));
+  }
+
+  .page-nav ul.open li{
+    opacity:1;
+    transform:translateX(0);
+  }
+
+  .page-nav ul a{
+    color:var(--wood-brown);
+    font-size:1.1rem;
+    padding:.5rem 1rem;
+    display:block;
+    border-radius:8px;
+    transition:all .3s;
+  }
+
+  .page-nav ul a:hover{
+    background:var(--candle-gold);
+    color:var(--warm-cotton);
+    transform:translateX(5px);
+  }
+
+  .section-wrapper{padding:1.5rem}
+
+  .button-link{padding:.7rem 1.6rem;font-size:1rem}
+
+  .split-section{grid-template-columns:1fr}
+
+  .hero-trail-content{
+    width:100%;
+    padding:2rem 1.5rem;
+  }
+}
+</style>
+</head>
+
+<body>
+<section class="hero-trail" id="hero">
+  <div class="hero-trail-content" data-aos="fade-up">
+    <h1>每一句讲述，都是文化血脉的流动</h1>
+    <p>数字化记录非遗传承人的人生与技艺故事</p>
+    <div class="hero-subtext">让记忆有迹 · 技艺有声 · 文化有承</div>
+    <a href="https://www.coze.cn/store/agent/7528781354797023286?bot_id=true" target="_blank" rel="noopener noreferrer">立即参与</a>
+  </div>
   <div class="scroll-down-indicator">↓</div>
 </section>
-  <!-- 弧形分割线 -->
-  <div class="hero-wave-divider">
-    <svg viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg">
-      <path fill="#E9D4C1" fill-opacity="1" d="M0,0 C360,100 1080,0 1440,100 L1440,120 L0,120 Z"></path>
-    </svg>
+
+<div class="hero-wave-divider">
+  <svg viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#E9D4C1" fill-opacity="1" d="M0,0 C360,100 1080,0 1440,100 L1440,120 L0,120 Z"></path>
+  </svg>
+</div>
+
+<header class="page-header" id="header" role="banner">
+  <div class="header-inner">
+    <h1 class="page-title">记艺拾光计划</h1>
+    <button aria-controls="navMenu" aria-expanded="false" aria-label="切换导航菜单" class="nav-toggle" id="navToggle">
+      <span class="hamburger"></span>
+    </button>
+    <nav aria-label="主导航" class="page-nav" id="primary-navigation" role="navigation">
+      <ul class="nav-list" id="navMenu">
+        <li><a href="#demo">操作演示</a></li>
+        <li><a href="#initial-intent">初心所系</a></li>
+        <li><a href="#memory-heritage">智忆传承</a></li>
+        <li><a href="#team">专业护航</a></li>
+        <li><a href="#achievements">成果展示</a></li>
+      </ul>
+    </nav>
   </div>
+</header>
 
-  
-  <header class="page-header" id="header" role="banner">
-    <div class="header-inner">
-      <h1 class="page-title">记艺拾光计划</h1>
-      <button 
-        aria-controls="navMenu" 
-        aria-expanded="false" 
-        aria-label="切换导航菜单" 
-        class="nav-toggle" 
-        id="navToggle"
-      >
-        <span class="hamburger"></span>
-      </button>
-      <nav aria-label="主导航" class="page-nav" id="primary-navigation" role="navigation">
-        <ul class="nav-list" id="navMenu">
-            
-          <li><a href="#demo">操作演示</a></li>
-          <li><a href="#initial-intent">初心所系</a></li>
-          <li><a href="#memory-heritage">智忆传承</a></li>
-          <li><a href="#team">专业护航</a></li>
-          <li><a href="#achievements">成果展示</a></li>
-        </ul>
-      </nav>
+<main class="page-main" id="main" role="main">
+  <section aria-labelledby="demo-title" class="section-wrapper" id="demo" tabindex="-1">
+    <h1 id="demo-title">操作演示</h1>
+    <h2>一键采录记忆：操作演示</h2>
+    <div class="video-container">
+      <video controls poster="images/video-poster.jpg" preload="metadata">
+        <source src="videos/video.mp4" type="video/mp4"/>
+        您的浏览器不支持 HTML5 视频播放，请尝试更新浏览器版本。
+      </video>
     </div>
-  </header>
- 
-  <main class="page-main" id="main" role="main"> 
-   
-   <!-- 修复导航遮挡问题的锚点偏移 --><!-- 操作演示 -->
-    <section aria-labelledby="demo-title" class="section-wrapper" id="demo" tabindex="-1">
-      <h1 id="demo-title">操作演示</h1>
-      <h2>一键采录记忆：操作演示</h2>
-      <div class="video-container">
-        <video controls="" poster="images/video-poster.jpg" preload="metadata">
-          <source src="videos/video.mp4" type="video/mp4"/>
-          您的浏览器不支持 HTML5 视频播放，请尝试更新浏览器版本。
-        </video>
-      </div>
-    </section>
-   
-<!-- 初心所系 -->
-<section aria-labelledby="initial-intent-title" class="section-wrapper" id="initial-intent" tabindex="-1">
-  <div class="split-section">
-    <div class="text-content">
-      <h1 id="initial-intent-title">初心所系</h1>
-      <h2>项目缘起</h2>
-      <p>聚焦传统文化技艺的活态传承，以数字化手段记录匠人与手艺的生命轨迹。</p>
-      <h2>目标人群</h2>
-      <p>聚焦非遗传承人、乡土匠人及其家庭，携手文化机构共建数字化记忆库。</p>
-      <button aria-controls="initial-intent-more" aria-expanded="false" class="btn-toggle-more" type="button">了解更多</button>
-      <div class="more-content" id="initial-intent-more">
-        <p>在时代快速变迁的浪潮中，许多技艺与讲述正悄然隐没。我们希望通过“记艺拾光计划”，为这些技艺守住声音、留下记忆。</p>
-        <p>项目以AI智能体与非遗传承人之间的对话为核心采集方式，引导他们自然讲述手艺与人生故事，经过结构化整理后，生成可共享、可归档、可传承的非遗数字档案。</p>
-        <p>工程不仅关注“技艺如何做”，更注重“人如何传”，希望为手艺背后的个体生命经验留痕，为传统文化的数字化转译提供温柔路径。我们特别关注那些处于边缘化的乡土工艺、老匠人族群，尤其是手艺传承即将中断的“断层地带”，通过系统采集与生成机制，推动非遗保护从“静态展示”向“动态留声”迈进。</p>
-      </div>
-    </div>
-    <img alt="项目缘起图示" loading="lazy" src="images/project-start.jpg"/>
-  </div>
-</section>
+  </section>
 
-  <!-- 智忆传承 -->
-    <section aria-labelledby="memory-heritage-title" class="section-wrapper" id="memory-heritage" tabindex="-1">
-      <div class="split-section">
-        <img alt="项目介绍图示" loading="lazy" src="images/advantage.jpg"/>
-        <div class="text-content">
-          <h1 id="memory-heritage-title">智忆传承</h1>
-          <h2>项目介绍</h2>
-          <p>聚焦非遗技艺与人生记忆的数字化保存，借助AI技术构建面向传承者的文化档案平台。</p>
-          <h2>核心价值</h2>
-          <p>用科技赋能非遗口述采集，让每位传承人的故事被听见、被整理、被传承。</p>
-          <button aria-controls="memory-heritage-more" aria-expanded="false" class="btn-toggle-more" type="button">了解更多</button>
-          <div class="more-content" id="memory-heritage-more">
-            <p>“记艺拾光工程”是专为非遗传承人设计的AI口述采集与档案生成系统，融合语言识别、情感交互、结构化抽取等语言科技核心模块，基于「对话式引导+智能化处理」，构建面向全国非遗口述内容的数字档案库，让每一门技艺、每一段人生都能被记录、看见、传承。</p>
-            <ul>
-              <li>【拾艺典藏】（非遗数字库建设）： 聚焦国家级、省市级非物质文化遗产项目及乡土手艺，采集技艺流派、代表性传承人、作品工序与传承路径，构建结构化数字档案，实现“人-艺-史”联结可查可续。</li>
-              <li>【乡语留声】（方言可识别）： 系统支持多种汉语方言（如晋语、吴语、赣语、闽南语等）语音采集与智能转写，贴近地方非遗表达语境，打破普通话采集壁垒，增强文化真实感。</li>
-              <li>【技艺成文】（一站式档案服务）： 语音-文字-档案一键生成，内容结构自动适配Word文档/年表/代表作品图文档，支持打印装帧与网页分享，打造“说出来就是一份档案”的非遗讲述体验。</li>
-              <li>【文化映照】（文化价值延伸）： 系统自动关联技艺所属历史节点（如清代起源、战后复兴等），补足非遗“讲得清”的断裂，为非遗讲述注入文化背景脉络与精神价值。</li>
-            </ul>
-           <ul>
-              <li>对传承人
-                <ul>
-                  <li>打破“写不出来、说不清”的记录困境，只需自然对话就能生成完整档案</li>
-                  <li>让个人讲述不再散落，通过声音和语言将技艺人生升格为可传承的文化文本</li>
-                  <li>赋予“我讲的故事就是历史”的主体尊严与自我认同</li>
-                </ul>
-              </li>
-              <li>对普通人（非从业者）
-                <ul>
-                  <li>拉近大众与非遗的距离，听懂“身边的手艺”“邻里的故事”</li>
-                  <li>感受一代人用双手留下的纹理，形成“技艺即生活”的文化认知</li>
-                </ul>
-              </li>
-              <li>对学习者 / 研究者
-                <ul>
-                  <li>提供真实语料与口述档案，为文化学、人类学、语言学等提供新型素材</li>
-                  <li>非遗传承与语言演变并置，支持“方言+技艺”双域研究</li>
-                  <li>可与知识图谱/语义网络结合，构建AI驱动下的文化链式学习系统</li>
-                </ul>
-              </li>
-              <li>对社会
-                <ul>
-                  <li>以“活的技艺”形成动态文化底图，提升公众文化共鸣感与保护意识</li>
-                  <li>打破精英记录垄断，让每一位传承人都能拥有自己的“文化身份证”</li>
-                  <li>探索“文化共建+科技共创”的非遗活化新路径</li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- 专业护航 -->
-    <section aria-labelledby="team-title" class="section-wrapper" id="team" tabindex="-1">
-      <h1 id="team-title">专业护航</h1>
-      <div class="team-introduction">
-        <div>
-          <h2>指导教师</h2>
-          <div class="team-members">
-            <div class="team-member">
-              <img alt="指导教师1" src="images/teacher1.jpg"/>
-              <h4>H教授</h4>
-              <p>计算语言学专家</p>
-            </div>
-            <div class="team-member">
-              <img alt="指导教师2" src="images/teacher2.jpg"/>
-              <h4>W教授</h4>
-              <p>中国文学专家</p>
-            </div>
-            <div class="team-member">
-              <img alt="指导教师3" src="images/teacher3.jpg"/>
-              <h4>L教授</h4>
-              <p>口述史研究专家</p>
-            </div>
-          </div>
-        </div>
-        <div>
-          <h2>团队成员</h2>
-          <div class="team-groups">
-            <!-- 第1组 -->
-            <div class="team-group">
-              <h3 class="group-title">技术开发</h3>
-              <div class="team-members group-members">
-                <div class="team-member">
-                  <img alt="团队成员1" src="images/member1.jpg"/>
-                  <h4>陆新蕊</h4>
-                  <p>计算语言学 硕士生</p>
-                </div>
-                <div class="team-member">
-                  <img alt="团队成员2" src="images/member2.jpg"/>
-                  <h4>刘思怡</h4>
-                  <p>计算语言学 硕士生</p>
-                </div>
-              </div>
-            </div>
-            <!-- 第2组 -->
-            <div class="team-group">
-              <h3 class="group-title">传播运营</h3>
-              <div class="team-members group-members">
-                <div class="team-member">
-                  <img alt="团队成员5" src="images/member5.jpg"/>
-                  <h4>万旭</h4>
-                  <p>数字出版 本科生</p>
-                </div>
-                <div class="team-member">
-                  <img alt="团队成员6" src="images/member6.jpg"/>
-                  <h4>张怡卓含</h4>
-                  <p>汉语国际教育 本科生</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- 成果展示 -->
-    <section aria-labelledby="achievements-title" class="section-wrapper" id="achievements" tabindex="-1">
-      <h1 id="achievements-title">成果展示</h1>
-      <div aria-label="成果展示轮播图" class="image-slider">
-        <button aria-label="上一张图片" class="slider-btn prev">‹</button>
-        <button aria-label="下一张图片" class="slider-btn next">›</button>
-        <div class="slider-images" role="region">
-          <img alt="成果展示1" class="slider-image active" src="images/image1.jpg"/>
-          <img alt="成果展示2" class="slider-image" src="images/image2.jpg"/>
-          <img alt="成果展示3" class="slider-image" src="images/image3.jpg"/>
-        </div>
-        <div class="slider-indicators">
-          <button class="active"></button>
-          <button></button>
-          <button></button>
-        </div>
-      </div>
-    </section>
-  
-  
-
-
-    <!-- 加入记忆守护计划 -->
-    <section aria-labelledby="join-us-title" class="section-wrapper" id="join-us" tabindex="-1">
-      <h1 id="join-us-title">加入我们 · 记录技艺人生</h1>
-      <h2>立即开启非遗传承人口述采集：免费试用入口</h2>
+  <section aria-labelledby="initial-intent-title" class="section-wrapper" id="initial-intent" tabindex="-1">
+    <div class="split-section">
       <div class="text-content">
-        <p>即刻行动：</p>
-        <ul>
-          <li>个人用户： 分享您的技艺历程与代表作品，共同建设非遗讲述的数字档案</li>
-          <li>机构合作： 接入“记艺拾光计划”平台，赋能非遗馆、文化馆、传习所开展口述采集工作</li>
-          <li>志愿者招募： 欢迎文化记录者、青年志愿者加入，成为非遗口述的倾听者与整理者</li>
-        </ul>
-        <div class="experience-section">
-          <a class="button-link scroll-fix" href="#hero">加入非遗记录计划</a>
+        <h1 id="initial-intent-title">初心所系</h1>
+        <h2>项目缘起</h2>
+        <p>聚焦传统文化技艺的活态传承，以数字化手段记录匠人与手艺的生命轨迹。</p>
+        <h2>目标人群</h2>
+        <p>聚焦非遗传承人、乡土匠人及其家庭，携手文化机构共建数字化记忆库。</p>
+        <button aria-controls="initial-intent-more" aria-expanded="false" class="btn-toggle-more" type="button">了解更多</button>
+        <div class="more-content" id="initial-intent-more">
+          <p>在时代快速变迁的浪潮中，许多技艺与讲述正悄然隐没。我们希望通过“记艺拾光计划”，为这些技艺守住声音、留下记忆。</p>
+          <p>项目以AI智能体与非遗传承人之间的对话为核心采集方式，引导他们自然讲述手艺与人生故事，经过结构化整理后，生成可共享、可归档、可传承的非遗数字档案。</p>
+          <p>工程不仅关注“技艺如何做”，更注重“人如何传”，希望为手艺背后的个体生命经验留痕，为传统文化的数字化转译提供温柔路径。我们特别关注那些处于边缘化的乡土工艺、老匠人族群，尤其是手艺传承即将中断的“断层地带”，通过系统采集与生成机制，推动非遗保护从“静态展示”向“动态留声”迈进。</p>
         </div>
       </div>
-    </section>
+      <img alt="项目缘起图示" loading="lazy" src="images/project-start.jpg"/>
+    </div>
+  </section>
 
-       
+  <section aria-labelledby="memory-heritage-title" class="section-wrapper" id="memory-heritage" tabindex="-1">
+    <div class="split-section">
+      <img alt="项目介绍图示" loading="lazy" src="images/advantage.jpg"/>
+      <div class="text-content">
+        <h1 id="memory-heritage-title">智忆传承</h1>
+        <h2>项目介绍</h2>
+        <p>聚焦非遗技艺与人生记忆的数字化保存，借助AI技术构建面向传承者的文化档案平台。</p>
+        <h2>核心价值</h2>
+        <p>用科技赋能非遗口述采集，让每位传承人的故事被听见、被整理、被传承。</p>
+        <button aria-controls="memory-heritage-more" aria-expanded="false" class="btn-toggle-more" type="button">了解更多</button>
+        <div class="more-content" id="memory-heritage-more">
+          <p>“记艺拾光工程”是专为非遗传承人设计的AI口述采集与档案生成系统，融合语言识别、情感交互、结构化抽取等语言科技核心模块，基于「对话式引导+智能化处理」，构建面向全国非遗口述内容的数字档案库，让每一门技艺、每一段人生都能被记录、看见、传承。</p>
+          <ul>
+            <li>【拾艺典藏】聚焦国家级、省市级非物质文化遗产项目及乡土手艺，采集技艺流派、代表性传承人、作品工序与传承路径，构建结构化数字档案。</li>
+            <li>【乡语留声】系统支持多种汉语方言语音采集与智能转写，贴近地方非遗表达语境。</li>
+            <li>【技艺成文】语音、文字、档案一键生成，支持打印装帧与网页分享。</li>
+            <li>【文化映照】系统自动关联技艺所属历史节点，为非遗讲述注入文化背景脉络与精神价值。</li>
+          </ul>
+          <ul>
+            <li>对传承人：打破“写不出来、说不清”的记录困境，让个人讲述成为可传承的文化文本。</li>
+            <li>对普通人：拉近大众与非遗的距离，感受一代人用双手留下的纹理。</li>
+            <li>对学习者 / 研究者：提供真实语料与口述档案，为文化学、人类学、语言学等提供新型素材。</li>
+            <li>对社会：形成动态文化底图，探索“文化共建+科技共创”的非遗活化新路径。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="team-title" class="section-wrapper" id="team" tabindex="-1">
+    <h1 id="team-title">专业护航</h1>
+    <div class="team-introduction">
+      <h2>指导教师</h2>
+      <div class="team-members">
+        <div class="team-member">
+          <img alt="指导教师1" src="images/teacher1.jpg"/>
+          <h4>H教授</h4>
+          <p>计算语言学专家</p>
+        </div>
+        <div class="team-member">
+          <img alt="指导教师2" src="images/teacher2.jpg"/>
+          <h4>W教授</h4>
+          <p>中国文学专家</p>
+        </div>
+        <div class="team-member">
+          <img alt="指导教师3" src="images/teacher3.jpg"/>
+          <h4>L教授</h4>
+          <p>口述史研究专家</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="achievements-title" class="section-wrapper" id="achievements" tabindex="-1">
+    <h1 id="achievements-title">成果展示</h1>
+    <div aria-label="成果展示轮播图" class="image-slider">
+      <button aria-label="上一张图片" class="slider-btn prev">‹</button>
+      <button aria-label="下一张图片" class="slider-btn next">›</button>
+      <div class="slider-images" role="region">
+        <img alt="成果展示1" class="slider-image active" src="images/image1.jpg"/>
+        <img alt="成果展示2" class="slider-image" src="images/image2.jpg"/>
+        <img alt="成果展示3" class="slider-image" src="images/image3.jpg"/>
+      </div>
+      <div class="slider-indicators">
+        <button class="active"></button>
+        <button></button>
+        <button></button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="join-us-title" class="section-wrapper" id="join-us" tabindex="-1">
+    <h1 id="join-us-title">加入我们 · 记录技艺人生</h1>
+    <h2>立即开启非遗传承人口述采集：免费试用入口</h2>
+    <div class="text-content">
+      <p>即刻行动：</p>
+      <ul>
+        <li>个人用户：分享您的技艺历程与代表作品，共同建设非遗讲述的数字档案</li>
+        <li>机构合作：接入“记艺拾光计划”平台，赋能非遗馆、文化馆、传习所开展口述采集工作</li>
+        <li>志愿者招募：欢迎文化记录者、青年志愿者加入，成为非遗口述的倾听者与整理者</li>
+      </ul>
+      <div class="experience-section">
+        <a class="button-link scroll-fix" href="#hero">加入非遗记录计划</a>
+      </div>
+    </div>
+  </section>
 </main>
-  <footer class="page-footer">
-    © 记艺拾光计划 版权所有
-    <p class="page-footer-text">小舟载记，字字生光。岁岁留痕，代代相传。</p>
-  </footer>
-  <!-- 浮动图标按钮 -->
-  <div class="floating-icons">
-    <a class="floating-icon" href="https://www.coze.cn/store/agent/7528781354797023286?bot_id=true" target="_blank">
-      <span class="floating-icon-text">开始讲述</span>
-      <div class="floating-icon-button">
-        <img alt="记忆小舟" src="images/boat_icon.png"/>
-      </div>
-    </a>
-    <div class="floating-icon" id="shareButton">
-      <div class="floating-icon-button">
-        <img alt="欢迎分享" src="images/sea_icon.png"/>
-      </div>
-      <span class="floating-icon-text">欢迎分享</span>
+
+<footer class="page-footer">
+  © 记艺拾光计划 版权所有
+  <p class="page-footer-text">小舟载记，字字生光。岁岁留痕，代代相传。</p>
+</footer>
+
+<div class="floating-icons">
+  <a class="floating-icon" href="https://www.coze.cn/store/agent/7528781354797023286?bot_id=true" target="_blank" rel="noopener noreferrer">
+    <span class="floating-icon-text">开始讲述</span>
+    <div class="floating-icon-button">
+      <img alt="记忆小舟" src="images/boat_icon.png"/>
+    </div>
+  </a>
+  <div class="floating-icon" id="shareButton">
+    <div class="floating-icon-button">
+      <img alt="欢迎分享" src="images/sea_icon.png"/>
+    </div>
+    <span class="floating-icon-text">欢迎分享</span>
+  </div>
+</div>
+
+<div class="submit-modal" id="submitModal">
+  <div class="modal-content">
+    <h2>提交成功</h2>
+    <p>感谢您的参与！</p>
+    <button class="close-button" id="closeModal">关闭</button>
+  </div>
+</div>
+
+<div class="share-modal" id="shareModal">
+  <div class="share-content">
+    <div class="close-share" id="closeShare">×</div>
+    <h3>分享渠道</h3>
+    <div class="share-channels">
+      <a class="share-channel" href="mailto:example@example.com" target="_blank">
+        <img alt="邮箱图标" class="share-icon" src="images/email-icon.png"/>
+        <span>官方邮箱：example@example.com</span>
+      </a>
+      <a class="share-channel" href="https://www.xiaohongshu.com/user/profile/xxxxxx" target="_blank">
+        <img alt="小红书图标" class="share-icon" src="images/xiaohongshu-icon.png"/>
+        <span>官方小红书：记艺拾光计划</span>
+      </a>
     </div>
   </div>
-  <!-- 弹窗 -->
-  <div class="submit-modal" id="submitModal">
-    <div class="modal-content">
-      <h2>提交成功</h2>
-      <p>感谢您的参与！</p>
-      <button class="close-button" id="closeModal">关闭</button>
-    </div>
-  </div>
-  <!-- 分享弹窗 -->
-  <div class="share-modal" id="shareModal">
-    <div class="share-content">
-      <div class="close-share" id="closeShare">×</div>
-      <h3>分享渠道</h3>
-      <div class="share-channels">
-        <a class="share-channel" href="mailto:example@example.com" target="_blank">
-          <img alt="邮箱图标" class="share-icon" src="images/email-icon.png"/>
-          <span>官方邮箱：example@example.com</span>
-        </a>
-        <a class="share-channel" href="https://www.xiaohongshu.com/user/profile/xxxxxx" target="_blank">
-          <img alt="小红书图标" class="share-icon" src="images/xiaohongshu-icon.png"/>
-          <span>官方小红书：记艺拾光计划</span>
-        </a>
-        <!-- 可根据需要添加更多分享渠道 -->
-      </div>
-    </div>
-  </div>
-</body>
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>
-               // 导航菜单切换
-                const navToggle = document.getElementById('navToggle');
-                const navMenu = document.getElementById('navMenu');
+</div>
 
-                navToggle.addEventListener('click', () => {
-                    navToggle.classList.toggle('active');
-                    navMenu.classList.toggle('open');
-                    const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
-                    navToggle.setAttribute('aria-expanded', !isExpanded);
-                });
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+const navToggle = document.getElementById('navToggle');
+const navMenu = document.getElementById('navMenu');
 
-                // 了解更多按钮
-                const toggleButtons = document.querySelectorAll('.btn-toggle-more');
-                toggleButtons.forEach(button => {
-                    // 保存原始文本作为"了解更多"状态
-                    const moreText = button.textContent;
-                    const lessText = '收起'; // 定义"收起"状态的文本
-    
-                    button.addEventListener('click', () => {
-                        const targetId = button.getAttribute('aria-controls');
-                        const targetElement = document.getElementById(targetId);
-                        const isExpanded = button.getAttribute('aria-expanded') === 'true';
-        
-                        // 更新aria-expanded属性
-                        button.setAttribute('aria-expanded', !isExpanded);
-        
-                        // 切换目标元素的展开状态
-                        targetElement.classList.toggle('expanded');
-                        
-                        // 根据展开状态更新按钮文本
-                        button.textContent = isExpanded ? moreText : lessText;
-                    });
-                });
+if (navToggle && navMenu) {
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('active');
+    navMenu.classList.toggle('open');
+    const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!isExpanded));
+  });
+}
 
-                // 轮播图
-                const sliderImages = document.querySelectorAll('.slider-image');
-                const sliderIndicators = document.querySelectorAll('.slider-indicators button');
-                const prevButton = document.querySelector('.slider-btn.prev');
-                const nextButton = document.querySelector('.slider-btn.next');
-                let currentIndex = 0;
+document.querySelectorAll('.btn-toggle-more').forEach(button => {
+  const moreText = button.textContent;
+  const lessText = '收起';
 
-                function showImage(index) {
-                    sliderImages.forEach((image, i) => {
-                        if (i === index) {
-                            image.classList.add('active');
-                        } else {
-                            image.classList.remove('active');
-                        }
-                    });
-                    sliderIndicators.forEach((indicator, i) => {
-                        if (i === index) {
-                            indicator.classList.add('active');
-                        } else {
-                            indicator.classList.remove('active');
-                        }
-                    });
-                }
+  button.addEventListener('click', () => {
+    const targetId = button.getAttribute('aria-controls');
+    const targetElement = document.getElementById(targetId);
+    const isExpanded = button.getAttribute('aria-expanded') === 'true';
 
-                function nextImage() {
-                    currentIndex = (currentIndex + 1) % sliderImages.length;
-                    showImage(currentIndex);
-                }
+    button.setAttribute('aria-expanded', String(!isExpanded));
+    if (targetElement) targetElement.classList.toggle('expanded');
+    button.textContent = isExpanded ? moreText : lessText;
+  });
+});
 
-                function prevImage() {
-                    currentIndex = (currentIndex - 1 + sliderImages.length) % sliderImages.length;
-                    showImage(currentIndex);
-                }
+const sliderImages = document.querySelectorAll('.slider-image');
+const sliderIndicators = document.querySelectorAll('.slider-indicators button');
+const prevButton = document.querySelector('.slider-btn.prev');
+const nextButton = document.querySelector('.slider-btn.next');
+let currentIndex = 0;
 
-                nextButton.addEventListener('click', nextImage);
-                prevButton.addEventListener('click', prevImage);
-
-                sliderIndicators.forEach((indicator, index) => {
-                    indicator.addEventListener('click', () => {
-                        currentIndex = index;
-                        showImage(currentIndex);
-                    });
-                });
-
-                // 弹窗
-                const submitModal = document.getElementById('submitModal');
-                const closeModalButton = document.getElementById('closeModal');
-
-                function openModal() {
-                    submitModal.classList.add('open');
-                }
-
-                function closeModal() {
-                    submitModal.classList.remove('open');
-                }
-
-                closeModalButton.addEventListener('click', closeModal);
-
-                // 分享弹窗
-                const shareModal = document.getElementById('shareModal');
-                const shareButton = document.getElementById('shareButton');
-                const closeShareButton = document.getElementById('closeShare');
-
-                function openShareModal() {
-                    shareModal.classList.add('open');
-                }
-
-                function closeShareModal() {
-                    shareModal.classList.remove('open');
-                }
-
-                shareButton.addEventListener('click', openShareModal);
-                closeShareButton.addEventListener('click', closeShareModal);
-
-                // 点击模态框外部关闭弹窗
-                shareModal.addEventListener('click', (e) => {
-                    if (e.target === shareModal) {
-                        closeShareModal();
-                    }
-                });
-
-                // 滚动时导航栏样式变化
-                window.addEventListener('scroll', () => {
-                    const header = document.getElementById('header');
-                    if (window.scrollY > 50) {
-                        header.classList.add('scrolled');
-                    } else {
-                        header.classList.remove('scrolled');
-                    }
-                });
-                AOS.init({ duration: 800, once: true });
-                
-// 当前导航项高亮
-const sections = document.querySelectorAll("main section[id]");
-const navLinks = document.querySelectorAll(".page-nav a");
-
-window.addEventListener("scroll", () => {
-  let current = "";
-  sections.forEach((section) => {
-    const sectionTop = section.offsetTop - 120;
-    if (window.scrollY >= sectionTop) {
-      current = section.getAttribute("id");
-    }
+function showImage(index) {
+  sliderImages.forEach((image, i) => {
+    image.classList.toggle('active', i === index);
   });
 
-  navLinks.forEach((link) => {
+  sliderIndicators.forEach((indicator, i) => {
+    indicator.classList.toggle('active', i === index);
+  });
+}
+
+function nextImage() {
+  currentIndex = (currentIndex + 1) % sliderImages.length;
+  showImage(currentIndex);
+}
+
+function prevImage() {
+  currentIndex = (currentIndex - 1 + sliderImages.length) % sliderImages.length;
+  showImage(currentIndex);
+}
+
+if (nextButton) nextButton.addEventListener('click', nextImage);
+if (prevButton) prevButton.addEventListener('click', prevImage);
+
+sliderIndicators.forEach((indicator, index) => {
+  indicator.addEventListener('click', () => {
+    currentIndex = index;
+    showImage(currentIndex);
+  });
+});
+
+const submitModal = document.getElementById('submitModal');
+const closeModalButton = document.getElementById('closeModal');
+
+function closeModal() {
+  if (submitModal) submitModal.classList.remove('open');
+}
+
+if (closeModalButton) closeModalButton.addEventListener('click', closeModal);
+
+const shareModal = document.getElementById('shareModal');
+const shareButton = document.getElementById('shareButton');
+const closeShareButton = document.getElementById('closeShare');
+
+function openShareModal() {
+  if (shareModal) shareModal.classList.add('open');
+}
+
+function closeShareModal() {
+  if (shareModal) shareModal.classList.remove('open');
+}
+
+if (shareButton) shareButton.addEventListener('click', openShareModal);
+if (closeShareButton) closeShareButton.addEventListener('click', closeShareModal);
+
+if (shareModal) {
+  shareModal.addEventListener('click', (e) => {
+    if (e.target === shareModal) closeShareModal();
+  });
+}
+
+window.addEventListener('scroll', () => {
+  const header = document.getElementById('header');
+  if (header) header.classList.toggle('scrolled', window.scrollY > 50);
+
+  let current = "";
+  document.querySelectorAll("main section[id]").forEach(section => {
+    const sectionTop = section.offsetTop - 120;
+    if (window.scrollY >= sectionTop) current = section.getAttribute("id");
+  });
+
+  document.querySelectorAll(".page-nav a").forEach(link => {
     link.classList.remove("active");
     if (link.getAttribute("href") === `#${current}`) {
       link.classList.add("active");
@@ -758,20 +1152,21 @@ window.addEventListener("scroll", () => {
   });
 });
 
+document.querySelectorAll('a.scroll-fix[href^="#"]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    const targetId = this.getAttribute('href').substring(1);
+    const targetElement = document.getElementById(targetId);
 
-// 精确平滑滚动处理“立即参与”按钮跳转偏移问题
-                document.querySelectorAll('a.scroll-fix[href^=\"#\"]').forEach(link => {
-                  link.addEventListener('click', function (e) {
-                    const targetId = this.getAttribute('href').substring(1);
-                    const targetElement = document.getElementById(targetId);
-                    if (targetElement) {
-                      e.preventDefault();
-                      const yOffset = -80;
-                      const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                      window.scrollTo({ top: y, behavior: 'smooth' });
-                    }
-                  });
-                });
-            </script>
+    if (targetElement) {
+      e.preventDefault();
+      const yOffset = -80;
+      const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  });
+});
+
+AOS.init({ duration: 800, once: true });
+</script>
 </body>
 </html>
